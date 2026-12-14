@@ -31,6 +31,19 @@ Install it from a tagged release:
 
 npm runs the `prepare` script on install, which builds the package into `dist/`. The site needs `sass` in its devDependencies.
 
+Bulma 1.0.4 still uses Sass's deprecated `if()` function, so Sass 1.95 and later print a page of `[if-function]` warnings on every build. Hide just that one in the site's `vite.config.js`:
+
+```js
+css: {
+	preprocessorOptions: {
+		scss: {
+			api: 'modern-compiler',
+			silenceDeprecations: ['if-function'],
+		},
+	},
+},
+```
+
 Choose the theme colour in a stylesheet in the site, e.g. `src/theme.scss`:
 
 ```scss
