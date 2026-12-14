@@ -25,7 +25,7 @@ Install it from a tagged release:
 
 ```json
 "dependencies": {
-	"@gxorge/gweb": "github:gxorge/gweb3#v3.10.0"
+	"@gxorge/gweb": "github:gxorge/gweb3#3.10.0"
 }
 ```
 
@@ -83,10 +83,29 @@ Pages use the components the same way:
 
 `app.html` stays in each site. Keep `<body class="gweb-site">` and set your own `theme-color` meta tag.
 
+## Deploying
+
+Every page is prerendered, so sites build to plain files with `@sveltejs/adapter-static` and are served by nginx in a Docker image. No Node server runs in production. This repo's demo site deploys the same way, and each site needs the same setup:
+
+- `svelte.config.js`: `adapter: adapter({ fallback: '404.html' })` from `@sveltejs/adapter-static`
+- `src/routes/+layout.ts`: `export const prerender = true;`
+- Copy `Dockerfile`, `nginx.conf` and `.dockerignore` from this repo
+
+The Dockerfile builds the site with Node, then copies `build/` into an `nginx:alpine` image that listens on port 80. In Coolify, set the build pack to **Dockerfile** and the exposed port to **80**.
+
+To try the image locally:
+
+```
+docker build -t mysite .
+docker run --rm -p 8080:80 mysite
+```
+
+Then open http://localhost:8080.
+
 ## Releasing an update
 
 1. Make the change and check it with `npm run dev`.
-2. Bump `version` in `package.json`, commit, then tag it: `git tag v3.11.0 && git push --tags`.
+2. Bump `version` in `package.json`, commit, then tag it: `git tag 3.11.0 && git push --tags`.
 3. In each site, change the tag in its dependency and run `npm install`.
 
 To try unreleased changes in a real site, run `npm link` here and then `npm link @gxorge/gweb` in the site.
