@@ -1,17 +1,21 @@
 <script lang="ts">
-    import { page } from '$app/stores';
+    import { page } from '$app/state';
 
-    /**
-     * Section index pages. On any page underneath one of these
-     * (e.g. "/projects/foo" for "/projects") the link goes back to the section
-     * instead of home.
-     */
-    export let sections: string[] = [];
-    /** Link colour class: gweb-link-grey, gweb-link-black or gweb-link-white. */
-    export let linkClass: string = "gweb-link-grey";
+    interface Props {
+        /**
+         * Section index pages. On any page underneath one of these
+         * (e.g. "/projects/foo" for "/projects") the link goes back to the section
+         * instead of home.
+         */
+        sections?: string[];
+        /** Link colour class: gweb-link-grey, gweb-link-black or gweb-link-white. */
+        linkClass?: string;
+    }
 
-    $: path = $page.url.pathname;
-    $: section = sections.find((s) => path.startsWith(s.replace(/\/$/, "") + "/"));
+    let { sections = [], linkClass = "gweb-link-grey" }: Props = $props();
+
+    const path = $derived(page.url.pathname);
+    const section = $derived(sections.find((s) => path.startsWith(s.replace(/\/$/, "") + "/")));
 </script>
 
 {#if section}

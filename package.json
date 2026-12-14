@@ -1,6 +1,6 @@
 {
 	"name": "@gxorge/gweb",
-	"version": "3.10.1",
+	"version": "3.11.0",
 	"private": true,
 	"scripts": {
 		"dev": "vite dev",
@@ -24,27 +24,34 @@
 		"./styles": "./dist/styles/gweb.scss",
 		"./HeroTitle.scss": "./dist/HeroTitle.scss"
 	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
 	"sideEffects": [
 		"**/*.css",
 		"**/*.scss"
 	],
 	"peerDependencies": {
-		"@sveltejs/kit": "^2.0.0",
+		"@sveltejs/kit": "^2.12.0 || ^3.0.0",
 		"svelte": "^5.0.0"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-static": "^3.0.0",
-		"@sveltejs/kit": "^2.22.2",
-		"@sveltejs/package": "^2.3.0",
-		"@sveltejs/vite-plugin-svelte": "^5.1.0",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/package": "^3.0.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.0",
 		"sass": "^1.89.2",
-		"svelte": "^5.35.4",
-		"svelte-check": "^4.2.2",
-		"typescript": "^5.8.3",
-		"vite": "^6.0.0"
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.2.1"
 	},
 	"type": "module",
 	"dependencies": {
 		"bulma": "^1.0.4"
+	},
+	"engines": {
+		"node": ">=22.17"
 	}
 }

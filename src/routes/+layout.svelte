@@ -1,8 +1,8 @@
 <script lang="ts">
     // The demo site uses the default theme. A site using the package imports
     // its own theme file instead (see README).
-    import '$lib/styles/gweb.scss';
-    import Footer from '$lib/Footer.svelte';
+    import '#lib/styles/gweb.scss';
+    import Footer from '#lib/Footer.svelte';
 </script>
 
 <main class="gweb-container">
