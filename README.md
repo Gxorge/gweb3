@@ -1,4 +1,4 @@
-# gweb v3.10
+# gweb v3.11
 my website aesthetic
 
 gweb is a package that sites install, so styling updates reach every site through a version bump instead of copying files by hand. This repo is also a demo site (`npm run dev`) for previewing changes.
@@ -25,7 +25,7 @@ Install it from a tagged release:
 
 ```json
 "dependencies": {
-	"@gxorge/gweb": "github:gxorge/gweb3#3.10.0"
+	"@gxorge/gweb": "github:gxorge/gweb3#3.11.0"
 }
 ```
 
