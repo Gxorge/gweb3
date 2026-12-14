@@ -1,5 +1,5 @@
 # Stage 1: build the static site
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 # git lets npm fetch dependencies installed from GitHub (e.g. @gxorge/gweb)
 RUN apk add --no-cache git
 WORKDIR /app

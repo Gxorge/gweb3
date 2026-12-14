@@ -1,5 +1,5 @@
 <script lang="ts">
-    import '$lib/HeroTitle.scss';
+    import './HeroTitle.scss';
 
     export let title: string;
     export let subtitle: string = "";

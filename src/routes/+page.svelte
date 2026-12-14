@@ -1,6 +1,6 @@
 <script lang="ts">
-    import HeroTitle from '$lib/HeroTitle.svelte';
-    import BackBreadcrum from '$lib/BackBreadcrum.svelte';
+    import HeroTitle from '#lib/HeroTitle.svelte';
+    import BackBreadcrum from '#lib/BackBreadcrum.svelte';
 </script>    
 
 <svelte:head>

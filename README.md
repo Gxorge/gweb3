@@ -1,4 +1,4 @@
-# gweb v3.10
+# gweb v3.11
 my website aesthetic
 
 gweb is a package that sites install, so styling updates reach every site through a version bump instead of copying files by hand. This repo is also a demo site (`npm run dev`) for previewing changes.
@@ -25,11 +25,13 @@ Install it from a tagged release:
 
 ```json
 "dependencies": {
-	"@gxorge/gweb": "github:gxorge/gweb3#3.10.0"
+	"@gxorge/gweb": "github:gxorge/gweb3#3.11.0"
 }
 ```
 
 npm runs the `prepare` script on install, which builds the package into `dist/`. The site needs `sass` in its devDependencies.
+
+The components work with SvelteKit 2.12+ and SvelteKit 3. Building the package needs Node 22.17 or newer, so the site's machine and Dockerfile need it too.
 
 Bulma 1.0.4 still uses Sass's deprecated `if()` function, so Sass 1.95 and later print a page of `[if-function]` warnings on every build. Hide just that one in the site's `vite.config.js`:
 
@@ -87,7 +89,7 @@ Pages use the components the same way:
 
 Every page is prerendered, so sites build to plain files with `@sveltejs/adapter-static` and are served by nginx in a Docker image. No Node server runs in production. This repo's demo site deploys the same way, and each site needs the same setup:
 
-- `svelte.config.js`: `adapter: adapter({ fallback: '404.html' })` from `@sveltejs/adapter-static`
+- `vite.config.js` (SvelteKit 3) or `svelte.config.js` (SvelteKit 2): `adapter: adapter({ fallback: '404.html' })` from `@sveltejs/adapter-static`
 - `src/routes/+layout.ts`: `export const prerender = true;`
 - Copy `Dockerfile`, `nginx.conf` and `.dockerignore` from this repo
 
